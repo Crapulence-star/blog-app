@@ -1,7 +1,53 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-/* Делаем виджет адаптивным */
-iframe[src*="pinterest.com"] {
-    max-width: 100%;
+
+/* Сетка для главной страницы */
+.layout-grid {
+    display: grid;
+    /* Левая колонка (статьи) занимает всё свободное место, правая (сайдбар) - ровно 320px */
+    grid-template-columns: 1fr 320px; 
+    gap: 2rem;
+    align-items: start; /* Карточки и сайдбар выравниваются по верхнему краю */
+}
+
+/* Сетка внутри левой колонки (ровно 3 статьи в ряд) */
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* Сайдбар (прилипает при прокрутке) */
+.sticky-sidebar {
+    position: sticky;
+    top: 100px; /* Отступ от шапки */
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Адаптивность (для планшетов и телефонов) */
+@media (max-width: 1200px) {
+    .articles-grid {
+        grid-template-columns: repeat(2, 1fr); /* Статьи встают по 2 в ряд */
+    }
+}
+
+@media (max-width: 900px) {
+    .layout-grid {
+        grid-template-columns: 1fr; /* Сайдбар падает вниз под статьи */
+    }
+    .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .sticky-sidebar {
+        position: static; /* Отключаем прилипание на телефонах */
+    }
+}
+
+@media (max-width: 600px) {
+    .articles-grid {
+        grid-template-columns: 1fr; /* На узких экранах по 1 статье в ряд */
+    }
 }

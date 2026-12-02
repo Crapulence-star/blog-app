@@ -36,8 +36,20 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
+        // Генерируем уникальный username на основе имени
+        $baseUsername = \Illuminate\Support\Str::slug($request->name);
+        if (empty($baseUsername)) {
+            $baseUsername = 'user'; // если имя на кириллице
+        }
+        $username = $baseUsername . '_' . rand(100, 999);
+        // Проверка на уникальность в цикле (на всякий случай)
+        while (User::where('username', $username)->exists()) {
+            $username = $baseUsername . '_' . rand(100, 9999);
+        }
+
         $user = User::create([
             'name' => $request->name,
+            'username' => $username,
             'email' => $request->email,
             'password' => Hash::make($request->password),
         ]);

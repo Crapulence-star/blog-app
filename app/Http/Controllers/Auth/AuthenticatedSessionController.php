@@ -26,10 +26,11 @@ class AuthenticatedSessionController extends Controller
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
-
         $request->session()->regenerate();
-
-        return redirect()->intended(RouteServiceProvider::HOME);
+        
+        // Убедитесь, что здесь стоит redirect()->intended(route('posts.index'))
+        // или просто redirect('/')
+        return redirect()->intended(route('posts.index')); 
     }
 
     /**

@@ -8,10 +8,22 @@ use Illuminate\Http\Request;
 class PostController extends Controller
 {
     // Вывод всех статей
-    public function index()
+    public function index(Request $request)
     {
-        $posts = Post::with('user')->withCount('comments')->latest()->paginate(5);
-        // Добавляем данные для сайдбара
+        $query = Post::with('user')->withCount('comments');
+
+        // Если есть поисковый запрос
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where('title', 'like', "%{$search}%")
+                ->orWhere('content', 'like', "%{$search}%");
+        }
+
+        $posts = $query->latest()->paginate(5);
+        
+        // Важно: добавляем search в пагинацию, чтобы при переходе по страницам поиск не сбрасывался
+        $posts->appends(['search' => $request->search]);
+
         $recentComments = \App\Models\Comment::with('user', 'post')->latest()->take(4)->get();
         
         return view('posts.index', compact('posts', 'recentComments'));

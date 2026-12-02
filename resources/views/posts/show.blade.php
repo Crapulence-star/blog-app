@@ -12,7 +12,7 @@
 
     <nav class="border-b border-white/5 bg-bg-base/80 sticky top-0 z-50 backdrop-blur-md">
         <div class="max-w-3xl mx-auto px-6 h-20 flex items-center">
-            <a href="{{ route('posts.index') }}" class="text-sm font-medium text-text-muted hover:text-accent transition-colors flex items-center gap-2">
+            <a href="{{ route('profile.show', $post->user->username ?? 'admin') }}" class="text-sm font-medium text-text-muted hover:text-accent transition-colors flex items-center gap-2">
                 <span class="text-lg">←</span> На главную
             </a>
         </div>
@@ -29,10 +29,9 @@
                 <span>{{ $post->created_at->format('d.m.Y') }}</span>
             </div>
 
-            <!-- ТОЛЬКО ГИФКА КАК КАРТИНКА К СТАТЬЕ -->
+            <!-- ГИФКА КАК КАРТИНКА К СТАТЬЕ -->
             @if($post->cover_image)
                 <div class="w-full rounded-2xl overflow-hidden mb-10 border border-white/10 shadow-soft bg-bg-card">
-                    {{-- Убрали жесткую высоту, чтобы гифка показывалась целиком --}}
                     <img src="{{ $post->cover_image }}" alt="{{ $post->title }}" class="w-full h-auto object-cover">
                 </div>
             @endif

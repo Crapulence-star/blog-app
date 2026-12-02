@@ -1,29 +1,30 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
+@extends('layouts.public')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
-            </div>
+@section('content')
+<div class="max-w-4xl mx-auto py-12 px-6">
+    <div class="mb-8 flex items-center justify-between">
+        <div>
+            <h1 class="font-serif text-3xl text-white">Настройки профиля</h1>
+            <p class="text-text-muted text-sm mt-1">Обновите ваши данные и настройки безопасности.</p>
         </div>
+        <a href="{{ route('profile.show', auth()->user()->username) }}" class="text-accent hover:underline text-sm">← Вернуться в профиль</a>
     </div>
-</x-app-layout>
+
+    <!-- Контейнер в стиле сайта -->
+    <div class="bg-bg-card border border-white/10 p-8 rounded-2xl shadow-soft space-y-8">
+        
+        <!-- 1. Обновление информации (Аватарка, Имя, Никнейм, Email) -->
+        @include('profile.partials.update-profile-information-form')
+
+        <hr class="border-white/5">
+
+        <!-- 2. Смена пароля -->
+        @include('profile.partials.update-password-form')
+
+        <hr class="border-white/5">
+
+        <!-- 3. Удаление аккаунта -->
+        @include('profile.partials.delete-user-form')
+    </div>
+</div>
+@endsection

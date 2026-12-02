@@ -1,47 +1,40 @@
 <x-guest-layout>
     <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    <x-auth-session-status class="mb-4 text-accent" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
+    <form method="POST" action="{{ route('login') }}" class="space-y-5">
         @csrf
 
-        <!-- Email Address -->
+        <!-- Email -->
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <label for="email" class="block text-sm font-medium text-text-muted mb-2">Email</label>
+            <input id="email" class="w-full bg-bg-base border border-white/10 rounded-lg p-3 text-white placeholder-text-muted/50 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username" />
+            <x-input-error :messages="$errors->get('email')" class="mt-2 text-red-400 text-sm" />
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <!-- Пароль -->
+        <div>
+            <label for="password" class="block text-sm font-medium text-text-muted mb-2">Пароль</label>
+            <input id="password" class="w-full bg-bg-base border border-white/10 rounded-lg p-3 text-white placeholder-text-muted/50 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-colors" type="password" name="password" required autocomplete="current-password" />
+            <x-input-error :messages="$errors->get('password')" class="mt-2 text-red-400 text-sm" />
         </div>
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
+        <!-- Запомнить меня -->
+        <div class="flex items-center mt-4">
+            <input id="remember_me" type="checkbox" class="rounded bg-bg-base border-white/10 text-accent focus:ring-accent" name="remember">
+            <label for="remember_me" class="ml-2 text-sm text-text-muted cursor-pointer">Запомнить меня</label>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
+        <div class="flex items-center justify-between mt-6">
             @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
+                <a class="text-sm text-text-muted hover:text-accent transition-colors underline decoration-accent/30 underline-offset-4" href="{{ route('password.request') }}">
+                    Забыли пароль?
                 </a>
             @endif
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
+            <button type="submit" class="bg-accent hover:bg-accent-hover text-bg-base font-medium py-2.5 px-6 rounded-lg transition-colors text-sm shadow-glow">
+                Войти
+            </button>
         </div>
     </form>
 </x-guest-layout>
