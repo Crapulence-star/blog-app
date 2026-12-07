@@ -25,12 +25,19 @@
             <label for="remember_me" class="ml-2 text-sm text-text-muted cursor-pointer">Запомнить меня</label>
         </div>
 
-        <div class="flex items-center justify-between mt-6">
-            @if (Route::has('password.request'))
-                <a class="text-sm text-text-muted hover:text-accent transition-colors underline decoration-accent/30 underline-offset-4" href="{{ route('password.request') }}">
-                    Забыли пароль?
+                <div class="flex items-center justify-between mt-6">
+            <div class="flex flex-col gap-2">
+                @if (Route::has('password.request'))
+                    <a class="text-sm text-text-muted hover:text-accent transition-colors underline decoration-accent/30 underline-offset-4" href="{{ route('password.request') }}">
+                        Забыли пароль?
+                    </a>
+                @endif
+                
+                <!-- Ссылка на регистрацию -->
+                <a class="text-sm text-accent hover:text-accent-hover transition-colors font-medium" href="{{ route('register') }}">
+                    Нет аккаунта? Зарегистрироваться
                 </a>
-            @endif
+            </div>
 
             <button type="submit" class="bg-accent hover:bg-accent-hover text-bg-base font-medium py-2.5 px-6 rounded-lg transition-colors text-sm shadow-glow">
                 Войти

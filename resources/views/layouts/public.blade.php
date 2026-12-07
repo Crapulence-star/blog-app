@@ -36,8 +36,7 @@
                     </button>
                     
                     <div x-show="open" x-transition.opacity style="display: none;" class="absolute right-0 top-full mt-2 w-48 bg-bg-card border border-white/10 rounded-xl shadow-soft py-2 z-50">
-                        <a href="{{ route('user.profile.index') }}" class="block px-4 py-2 text-sm text-text-main hover:bg-white/5 hover:text-accent transition-colors">Личный кабинет</a>
-                        
+                        <!-- Оставлена только одна ссылка на профиль -->
                         <a href="{{ route('profile.show', auth()->user()->username ?? 'admin') }}" class="block px-4 py-2 text-sm text-text-main hover:bg-white/5 hover:text-accent transition-colors">Мой профиль</a>
                         
                         @if(auth()->user()->role === 'admin')

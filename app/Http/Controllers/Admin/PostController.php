@@ -31,6 +31,9 @@ class PostController extends Controller
 
         $data['user_id'] = auth()->id();
         $data['slug'] = Str::slug($request->title) . '-' . time();
+        
+        // ВАЖНО: Новая статья уходит на модерацию (статус pending)
+        $data['status'] = 'pending'; 
 
         // Если загружена картинка/гифка
         if ($request->hasFile('cover_image')) {
@@ -43,7 +46,7 @@ class PostController extends Controller
 
         Post::create($data);
 
-        return redirect()->route('admin.posts.index')->with('success', 'Статья успешно создана!');
+        return redirect()->route('admin.posts.index')->with('success', 'Статья создана и отправлена на модерацию!');
     }
 
     public function edit(Post $post)

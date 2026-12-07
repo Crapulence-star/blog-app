@@ -2,10 +2,16 @@
 
 @section('content')
 <div class="max-w-5xl mx-auto py-12 px-6">
-    <div class="flex justify-between items-center mb-8">
-        <h1 class="font-serif text-3xl text-white">Пользователи</h1>
-        <a href="{{ route('admin.dashboard') }}" class="text-accent hover:underline text-sm">← Назад в панель</a>
-    </div>
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+            <div>
+                <h1 class="font-serif text-3xl text-white">Пользователи</h1>
+            </div>
+            
+            <!-- Красивая кнопка возврата -->
+            <a href="{{ route('admin.dashboard') }}" class="text-accent hover:underline text-sm bg-bg-card px-4 py-2 rounded-lg border border-white/5 transition flex items-center gap-2">
+                <span>←</span> В панель
+            </a>
+        </div>
 
     @if(session('success')) <div class="bg-green-500/20 text-green-300 p-4 rounded-lg mb-6">{{ session('success') }}</div> @endif
     @if(session('error')) <div class="bg-red-500/20 text-red-300 p-4 rounded-lg mb-6">{{ session('error') }}</div> @endif

@@ -1,17 +1,31 @@
 @extends('layouts.public')
 
 @section('content')
-<div class="max-w-5xl mx-auto py-12">
-    <div class="flex justify-between items-center mb-8">
+<div class="max-w-5xl mx-auto py-12 px-6">
+    
+    <!-- Шапка страницы -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <h1 class="font-serif text-3xl text-white">Все статьи</h1>
-        <a href="{{ route('admin.posts.create') }}" class="bg-accent hover:bg-accent-hover text-bg-base font-medium py-2 px-6 rounded-lg transition">+ Добавить</a>
+        
+        <div class="flex items-center gap-4">
+            <!-- Кнопка возврата в админ-панель (Пульт управления) -->
+            <a href="{{ route('admin.dashboard') }}" class="text-sm text-text-muted hover:text-accent border border-white/10 px-4 py-2 rounded-lg hover:bg-white/5 transition flex items-center gap-2">
+                <span>←</span> В панель управления
+            </a>
+            
+            <!-- Кнопка добавления новой статьи -->
+            <a href="{{ route('admin.posts.create') }}" class="bg-accent hover:bg-accent-hover text-bg-base font-medium py-2 px-6 rounded-lg transition">
+                + Добавить
+            </a>
+        </div>
     </div>
 
     @if(session('success'))
         <div class="bg-green-500/20 text-green-300 p-4 rounded-lg mb-6">{{ session('success') }}</div>
     @endif
 
-    <div class="bg-bg-card rounded-xl border border-white/10 overflow-hidden">
+    <!-- Таблица со статьями -->
+    <div class="bg-bg-card rounded-xl border border-white/10 overflow-hidden shadow-soft">
         <table class="w-full text-left text-sm">
             <thead class="bg-white/5 text-text-muted">
                 <tr>
@@ -37,6 +51,8 @@
             </tbody>
         </table>
     </div>
+    
+    <!-- Пагинация -->
     <div class="mt-6">{{ $posts->links() }}</div>
 </div>
 @endsection

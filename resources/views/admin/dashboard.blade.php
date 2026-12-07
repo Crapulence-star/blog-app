@@ -28,11 +28,29 @@
         <div class="bg-bg-card border border-white/10 p-8 rounded-xl shadow-soft">
             <h2 class="font-serif text-xl text-white mb-6">Быстрые действия</h2>
             <div class="space-y-4">
-                <a href="{{ route('admin.posts.index') }}" class="block bg-bg-base p-4 rounded-lg border border-white/5 hover:border-accent transition text-white">
-                    📝 Управление статьями
+                <!-- НОВАЯ КНОПКА СТАТИСТИКИ -->
+                <a href="{{ route('admin.statistics') }}" class="block bg-accent/10 p-4 rounded-lg border border-accent/20 hover:bg-accent/20 hover:border-accent transition text-white flex items-center gap-3">
+                    <span class="text-xl">📊</span> 
+                    <span class="font-medium">Статистика и аналитика</span>
                 </a>
-                <a href="{{ route('admin.users.index') }}" class="block bg-bg-base p-4 rounded-lg border border-white/5 hover:border-accent transition text-white">
-                    👥 Управление пользователями и правами
+
+                <a href="{{ route('admin.posts.index') }}" class="block bg-bg-base p-4 rounded-lg border border-white/5 hover:border-accent transition text-white flex items-center gap-3">
+                    <span class="text-xl">📝</span> 
+                    <span>Управление статьями</span>
+                </a>
+                
+                <a href="{{ route('admin.users.index') }}" class="block bg-bg-base p-4 rounded-lg border border-white/5 hover:border-accent transition text-white flex items-center gap-3">
+                    <span class="text-xl">👥</span> 
+                    <span>Управление пользователями и правами</span>
+                </a>
+                
+                <a href="{{ route('admin.health') }}" class="block bg-bg-base p-4 rounded-lg border border-white/5 hover:border-accent transition text-white flex items-center gap-3">
+                    <span class="text-xl">🩺</span> 
+                    <span>Диагностика системы</span>
+                </a>
+                <a href="{{ route('admin.moderation.index') }}" class="block bg-bg-base p-4 rounded-lg border border-white/5 hover:border-accent transition text-white flex items-center gap-3">
+                    <span class="text-xl">⚖️</span> 
+                    <span>Модерация статей</span>
                 </a>
             </div>
         </div>
@@ -41,13 +59,15 @@
         <div class="bg-bg-card border border-white/10 p-8 rounded-xl shadow-soft">
             <h2 class="font-serif text-xl text-white mb-6">Последняя активность</h2>
             <div class="space-y-4">
-                @foreach($recentComments as $comment)
+                @forelse($recentComments as $comment)
                     <div class="text-sm border-l-2 border-accent pl-4">
                         <span class="text-accent">{{ $comment->user->name }}</span> 
                         <span class="text-text-muted">прокомментировал</span> 
                         <a href="{{ route('posts.show', $comment->post->slug) }}" class="text-white hover:underline">«{{ Str::limit($comment->post->title, 20) }}»</a>
                     </div>
-                @endforeach
+                @empty
+                    <p class="text-text-muted text-sm italic">Активности пока нет...</p>
+                @endforelse
             </div>
         </div>
     </div>

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Post extends Model
 {
     use HasFactory;
-    protected $fillable = ['user_id', 'title', 'slug', 'excerpt', 'content','cover_image'];
+    protected $fillable = ['user_id', 'title', 'slug', 'excerpt', 'content','cover_image','status',];
 
     public function user()
     {
