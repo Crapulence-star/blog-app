@@ -1,0 +1,4 @@
+[2026-12-07 10:22:53] local.ERROR: Cannot redeclare Illuminate\Database\Migrations\Migration@anonymous::up() {"exception":"[object] (Symfony\\Component\\ErrorHandler\\Error\\FatalError(code: 0): Cannot redeclare Illuminate\\Database\\Migrations\\Migration@anonymous::up() at D:/OSPanel7/domains/blog-app/database/migrations/2026_12_07_102207_add_status_to_posts_table.php:22)
+[stacktrace]
+#0 {main}
+"} 
